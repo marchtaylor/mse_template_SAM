@@ -16,7 +16,6 @@ BRPs <- readRDS(file = file.path("output", settings$scenName, "BRPs_plus.rds"))
 df1r <- readRDS(file = file.path("model", settings$scenName, "sum_rebuild_F0.rds"))
 df2r <- readRDS(file = file.path("model", settings$scenName, "sum_rebuild_ICESHCR.rds"))
 
-# BTARG <- BRPs$MSYBtrig
 targName <- "Btarg"
 BTARG <- BRPs[,targName]
 
