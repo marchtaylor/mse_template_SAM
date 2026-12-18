@@ -49,7 +49,35 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
+# compiled code
 src/*.o
 src/*.so
 src/*.dll
+
+# ignore all further steps (besides bootstrap)
+
+/data
+/input
+/model
+/output
+/report
+/auxiliary
+/tmp
+*.zip
+*.docx
+*.html
+
+
+*.Rproj
+.Rproj.user
+
+# parallel progress txt files
+output_parFun_*.txt
+
+
+# ignore all further steps (besides bootstrap)
+/bootstrap/*
+!/bootstrap/initial
+!/bootstrap/initial/*
+!/bootstrap/*.bib
+
