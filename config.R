@@ -23,7 +23,7 @@ length(Fscan)
 # NUMBER of cores
 # set high for use on cluster
 # (e.g. number of Fscan levels which can be run in parallel)
-ncores <- 41 # detectCores()/2
+ncores <- detectCores()/2
 
 # ITERATIONS
 it <- 500
