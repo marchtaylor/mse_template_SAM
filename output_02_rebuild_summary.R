@@ -17,7 +17,8 @@ df1r <- readRDS(file = file.path("model", settings$scenName, "sum_rebuild_F0.rds
 df2r <- readRDS(file = file.path("model", settings$scenName, "sum_rebuild_ICESHCR.rds"))
 
 # BTARG <- BRPs$MSYBtrig
-BTARG <- BRPs$Btarg
+targName <- "Btarg"
+BTARG <- BRPs[,targName]
 
 # the following statistic tracks the median SSB for differing starting points,
 # and calculates the rebuilding time needed to surpass the biomass target
@@ -77,10 +78,10 @@ p <- ggplot(tmp) + aes(x = Trebuild, y = start_ssb, group = HCR, shape = HCR, co
 	scale_x_reverse(limits = c(max(tmp$Trebuild, na.rm = TRUE), 0),
 		expand = expansion(mult = c(0.05, 0)),
 		sec.axis = dup_axis(breaks = 1:4 * settings$genTime, labels = 1:4,
-			name = "Generation time")	) +
+			name = "Generation time [y]")	) +
 	scale_y_continuous(limits = c(0, NA),	expand = expansion(mult = c(0, 0.05))) +
-	labs(x = bquote(T[rebuild]~"(years)"),
-		y = "Equilibrium SSB (median)") +
+	labs(x = bquote(T[rebuild]~.(paste0("(to ", targName, ") [y]"))),
+		y = "Equilibrium SSB (median) [t]") +
 	theme_bw()
 p
 

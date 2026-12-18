@@ -8,7 +8,7 @@ library(icesTAF)
 mkdir("output")
 
 # make scenario-specific output folder
-load(file = "model/settings.Rdata", verbose = T)
+load(file = "data/objects_settings.rda", verbose = T)
 mkdir(file.path("output", settings$scenName))
 
 
